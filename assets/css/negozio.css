@@ -204,6 +204,25 @@
   background: var(--paper); color: var(--ink);
 }
 
+/* ---------- Sicurezza account ---------- */
+
+.security { margin-top: 18px; border-top: 1px solid var(--line); }
+.sec-item { border-bottom: 1px solid var(--line); }
+.sec-item summary {
+  list-style: none; cursor: pointer; padding: 18px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+}
+.sec-item summary::-webkit-details-marker { display: none; }
+.sec-item summary::after { content: "+"; font-size: 20px; font-weight: 400; transition: transform .3s var(--ease); }
+.sec-item[open] summary::after { transform: rotate(45deg); }
+.sec-item summary:hover { color: var(--red); }
+.sec-item .stack { padding: 4px 0 26px; animation: itemIn .5s var(--ease-out) both; }
+.sec-text { margin: 4px 0 20px; font-size: 14.5px; color: var(--gray); }
+.sec-danger summary { color: #8a0010; }
+.btn-danger { background: var(--red); }
+.btn-danger:hover { background: #a00012; }
+
 /* ---------- Checkout ---------- */
 
 .checkout-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
