@@ -117,13 +117,17 @@
     if (open) closeDialog(open);
     openDialog(document.getElementById(trigger.getAttribute('data-dialog')));
   });
+  // link da altre pagine (es. index.html#privacy): apre direttamente il testo legale
+  var fromHash = { '#privacy': 'dlg-privacy', '#cookie': 'dlg-cookie', '#termini': 'dlg-termini' }[location.hash];
+  if (fromHash && document.getElementById(fromHash)) openDialog(document.getElementById(fromHash));
 
   /* ---------- Lightbox collezione: la foto si allarga dalla miniatura ---------- */
-  var lbImg = lightbox.querySelector('.lb-img');
-  var lbCaption = lightbox.querySelector('figcaption');
-  var lbTitle = lightbox.querySelector('.lb-title');
-  var lbCount = lightbox.querySelector('.lb-count');
-  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.product-media'));
+  // (solo nella home: le altre pagine non hanno la galleria)
+  var lbImg = lightbox && lightbox.querySelector('.lb-img');
+  var lbCaption = lightbox && lightbox.querySelector('figcaption');
+  var lbTitle = lightbox && lightbox.querySelector('.lb-title');
+  var lbCount = lightbox && lightbox.querySelector('.lb-count');
+  var thumbs = lightbox ? Array.prototype.slice.call(document.querySelectorAll('.product-media')) : [];
   var items = thumbs.map(function (btn) {
     var img = btn.querySelector('img');
     return {
@@ -227,27 +231,29 @@
     }).then(function () { busy = false; }, function () { busy = false; });
   }
 
-  thumbs.forEach(function (btn, i) {
-    btn.addEventListener('click', function () { openLightbox(i); });
-  });
-  lightbox.querySelector('.lb-prev').addEventListener('click', function () { step(-1); });
-  lightbox.querySelector('.lb-next').addEventListener('click', function () { step(1); });
-  lightbox.addEventListener('click', function (e) {
-    var t = e.target;
-    if (t === lightbox || t.classList.contains('lb-bg') || t.classList.contains('lb-figure')) closeLightbox();
-  });
-  lightbox.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') step(-1);
-    if (e.key === 'ArrowRight') step(1);
-  });
-  var touchX = null;
-  lightbox.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
-  lightbox.addEventListener('touchend', function (e) {
-    if (touchX === null) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
-    touchX = null;
-  });
+  if (lightbox) {
+    thumbs.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { openLightbox(i); });
+    });
+    lightbox.querySelector('.lb-prev').addEventListener('click', function () { step(-1); });
+    lightbox.querySelector('.lb-next').addEventListener('click', function () { step(1); });
+    lightbox.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t === lightbox || t.classList.contains('lb-bg') || t.classList.contains('lb-figure')) closeLightbox();
+    });
+    lightbox.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+    var touchX = null;
+    lightbox.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+      touchX = null;
+    });
+  }
 
   /* ---------- Video "Come nasce": parte quando è visibile ---------- */
   var video = document.getElementById('video-come-nasce');
@@ -255,34 +261,36 @@
   // video breve, muto e senza flash: parte sempre, con pulsante pausa sempre disponibile
   var userPaused = false;
 
-  video.removeAttribute('controls');
-  vToggle.hidden = false;
-
   function syncToggle() {
     var paused = video.paused;
     vToggle.classList.toggle('is-paused', paused);
     vToggle.setAttribute('aria-label', paused ? 'Riproduci il video' : 'Metti in pausa il video');
   }
-  video.addEventListener('play', syncToggle);
-  video.addEventListener('pause', syncToggle);
-  syncToggle();
 
-  vToggle.addEventListener('click', function () {
-    if (video.paused) { userPaused = false; video.play(); }
-    else { userPaused = true; video.pause(); }
-  });
+  if (video) {
+    video.removeAttribute('controls');
+    vToggle.hidden = false;
+    video.addEventListener('play', syncToggle);
+    video.addEventListener('pause', syncToggle);
+    syncToggle();
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          if (video.preload !== 'auto') video.preload = 'auto';
-          if (!userPaused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
-        } else if (!video.paused) {
-          video.pause();
-        }
-      });
-    }, { threshold: 0.25 }).observe(video);
+    vToggle.addEventListener('click', function () {
+      if (video.paused) { userPaused = false; video.play(); }
+      else { userPaused = true; video.pause(); }
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            if (video.preload !== 'auto') video.preload = 'auto';
+            if (!userPaused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.25 }).observe(video);
+    }
   }
 
   /* ---------- Banner cookie ---------- */
@@ -302,7 +310,11 @@
     setTimeout(function () { banner.hidden = true; }, 420);
   }
 
-  if (!stored()) showBanner(false);
-  banner.querySelector('[data-cookie-ok]').addEventListener('click', function () { remember(); hideBanner(); });
-  document.querySelector('[data-cookie-open]').addEventListener('click', function () { showBanner(true); });
+  if (banner) {
+    if (!stored()) showBanner(false);
+    banner.querySelector('[data-cookie-ok]').addEventListener('click', function () { remember(); hideBanner(); });
+    document.querySelectorAll('[data-cookie-open]').forEach(function (b) {
+      b.addEventListener('click', function () { showBanner(true); });
+    });
+  }
 })();
