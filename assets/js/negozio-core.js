@@ -60,6 +60,7 @@ export function messaggioErrore(err) {
     'auth/missing-password': 'Inserisci la password.',
     'auth/invalid-credential': 'Email o password non corretti.',
     'auth/wrong-password': 'Email o password non corretti.',
+    'auth/requires-recent-login': 'Per sicurezza esci, rientra e riprova.',
     'auth/user-not-found': 'Email o password non corretti.',
     'auth/too-many-requests': 'Troppi tentativi. Riprova tra qualche minuto.',
     'auth/network-request-failed': 'Connessione assente. Controlla la rete e riprova.',
@@ -161,6 +162,18 @@ async function firebaseBackend() {
     },
     resetPassword: email => A.sendPasswordResetEmail(auth, email, { url: new URL('account.html', location.href).href }),
 
+    // operazioni delicate: prima si conferma la password attuale
+    async changePassword(attuale, nuova) {
+      const u = auth.currentUser;
+      await A.reauthenticateWithCredential(u, A.EmailAuthProvider.credential(u.email, attuale));
+      await A.updatePassword(u, nuova);
+    },
+    async deleteAccount(attuale) {
+      const u = auth.currentUser;
+      await A.reauthenticateWithCredential(u, A.EmailAuthProvider.credential(u.email, attuale));
+      await A.deleteUser(u);
+    },
+
     // link dalle email (pagina di conferma in stile Intrecci)
     applyEmailCode: code => A.applyActionCode(auth, code),
     checkResetCode: code => A.verifyPasswordResetCode(auth, code),
@@ -260,6 +273,19 @@ function demoBackend() {
     async resendVerification() { await wait(); },
     async refresh() { return utente(); },
     async resetPassword() { await wait(); },
+    async changePassword(attuale, nuova) {
+      await wait();
+      const users = store(U, {}), email = store(S, null);
+      if (!users[email] || users[email].password !== attuale) fail('auth/invalid-credential');
+      if (nuova.length < 6) fail('auth/weak-password');
+      users[email].password = nuova; save(U, users);
+    },
+    async deleteAccount(attuale) {
+      await wait();
+      const users = store(U, {}), email = store(S, null);
+      if (!users[email] || users[email].password !== attuale) fail('auth/invalid-credential');
+      delete users[email]; save(U, users); save(S, null); emit();
+    },
     async applyEmailCode() { fail('auth/invalid-action-code'); },
     async checkResetCode() { fail('auth/invalid-action-code'); },
     async confirmReset() { fail('auth/invalid-action-code'); },

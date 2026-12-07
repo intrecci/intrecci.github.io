@@ -59,9 +59,10 @@ function formRegistrati() {
   '</form>';
 }
 
-function field(name, label, type, auto) {
-  return '<div class="field"><label for="a-' + name + '">' + label + '</label>' +
-    '<input id="a-' + name + '" name="' + name + '" type="' + type + '" autocomplete="' + auto + '" required>' +
+function field(name, label, type, auto, prefisso) {
+  const id = (prefisso || 'a') + '-' + name;
+  return '<div class="field"><label for="' + id + '">' + label + '</label>' +
+    '<input id="' + id + '" name="' + name + '" type="' + type + '" autocomplete="' + auto + '" required>' +
     '<p class="field-error"></p></div>';
 }
 
@@ -96,8 +97,10 @@ async function viewProfile(u) {
     '<button class="linkbtn" type="button" data-act="logout">Esci</button></div>' +
     '<div class="co-head" style="margin:48px 0 0"><span class="num">//01</span><h2 style="font-size:1.9rem">I miei ordini</h2></div>' +
     '<ul class="orders" id="orders"><li class="order-row"><span class="muted">Caricamento…</span></li></ul>' +
+    sezioneSicurezza(u) +
   '</div>';
   notice = null;
+  bindSicurezza(u);
   try {
     const ordini = await backend.myOrders();
     document.getElementById('orders').innerHTML = ordini.length ? ordini.map(o =>
@@ -108,6 +111,77 @@ async function viewProfile(u) {
   } catch (err) {
     document.getElementById('orders').innerHTML = '<li class="order-row"><span class="muted">' + escapeHtml(messaggioErrore(err)) + '</span></li>';
   }
+}
+
+/* ---------- Sicurezza: cambio password ed eliminazione account ---------- */
+
+function sezioneSicurezza(u) {
+  return '<div class="co-head" style="margin:56px 0 0"><span class="num">//02</span><h2 style="font-size:1.9rem">Sicurezza</h2></div>' +
+    '<div class="security">' +
+      '<details class="sec-item"><summary>Cambia password</summary>' +
+        '<form class="stack" id="f-password" novalidate>' +
+          '<p class="form-msg" id="pw-msg" role="status"></p>' +
+          field('attuale', 'Password attuale', 'password', 'current-password', 'pw') +
+          field('nuova', 'Nuova password <small>almeno 6 caratteri</small>', 'password', 'new-password', 'pw') +
+          '<button class="btn" type="submit">Salva la nuova password</button>' +
+        '</form></details>' +
+      '<details class="sec-item sec-danger"><summary>Elimina account</summary>' +
+        (isAdmin(u)
+          ? '<p class="sec-text">L’account del negozio non si può eliminare da qui: serve per entrare nell’area admin.</p>'
+          : '<form class="stack" id="f-elimina" novalidate>' +
+              '<p class="sec-text">L’account viene cancellato definitivamente e non potrai più accedere. Gli ordini già fatti restano registrati per gli obblighi di legge (ad esempio fiscali).</p>' +
+              '<p class="form-msg is-error" id="del-msg" role="alert"></p>' +
+              field('attuale', 'Password attuale', 'password', 'current-password', 'del') +
+              '<div class="field"><label class="check"><input type="checkbox" name="conferma"><span>Ho capito: voglio eliminare il mio account.</span></label><p class="field-error"></p></div>' +
+              '<button class="btn btn-danger" type="submit">Elimina il mio account</button>' +
+            '</form>') +
+      '</details>' +
+    '</div>';
+}
+
+function bindSicurezza(u) {
+  const fp = document.getElementById('f-password');
+  fp.addEventListener('submit', async e => {
+    e.preventDefault();
+    const box = document.getElementById('pw-msg');
+    box.textContent = ''; box.className = 'form-msg';
+    const ok = [
+      check(fp, 'attuale', fp.attuale.value.length > 0, 'Inserisci la password attuale.'),
+      check(fp, 'nuova', fp.nuova.value.length >= 6, 'La nuova password deve avere almeno 6 caratteri.')
+    ].every(Boolean);
+    if (!ok) return;
+    busy(fp, true);
+    try {
+      await backend.changePassword(fp.attuale.value, fp.nuova.value);
+      fp.reset(); box.className = 'form-msg is-ok'; box.textContent = 'Password aggiornata.';
+    } catch (err) {
+      box.className = 'form-msg is-error';
+      box.textContent = /invalid-credential|wrong-password/.test(err.code || '') ? 'La password attuale non è corretta.' : messaggioErrore(err);
+    }
+    busy(fp, false);
+  });
+
+  const fd = document.getElementById('f-elimina');
+  if (!fd) return;
+  fd.addEventListener('submit', async e => {
+    e.preventDefault();
+    const box = document.getElementById('del-msg');
+    box.textContent = '';
+    const ok = [
+      check(fd, 'attuale', fd.attuale.value.length > 0, 'Inserisci la password attuale.'),
+      check(fd, 'conferma', fd.conferma.checked, 'Spunta la casella per confermare.')
+    ].every(Boolean);
+    if (!ok) return;
+    busy(fd, true);
+    try {
+      await backend.deleteAccount(fd.attuale.value);
+      notice = { ok: true, text: 'Il tuo account è stato eliminato.' };
+      tab = 'accedi'; viewAuth();
+    } catch (err) {
+      busy(fd, false);
+      box.textContent = /invalid-credential|wrong-password/.test(err.code || '') ? 'La password attuale non è corretta.' : messaggioErrore(err);
+    }
+  });
 }
 
 /* ---------- Azioni ---------- */
