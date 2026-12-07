@@ -1,0 +1,37 @@
+<!-- Modello EmailJS "Conferma ordine" – incolla tutto in EmailJS → Email Templates → Content (modalità codice) -->
+<div style="margin:0;padding:0;background:#f4f2ee;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;padding:32px 12px;font-family:Helvetica,Arial,sans-serif;color:#141414;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;">
+        <tr><td style="padding:32px 36px 24px;border-bottom:1.5px solid #0a0a0a;">
+          <img src="https://intrecci.github.io/assets/img/logo-intrecci-nero.png" alt="Intrecci" width="130" style="display:block;border:0;">
+        </td></tr>
+        <tr><td style="padding:32px 36px 8px;">
+          <p style="margin:0 0 6px;font-size:11px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:#e3061b;">Ordine ricevuto</p>
+          <h1 style="margin:0 0 18px;font-family:Didot,'Bodoni 72',Georgia,serif;font-weight:normal;font-size:32px;line-height:1.1;">Grazie, {{to_name}}!</h1>
+          <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#3a3836;">Abbiamo ricevuto il tuo ordine <strong style="color:#141414;">{{numero_ordine}}</strong> del {{data_ordine}}. Ogni pezzo è fatto a mano: ti scriviamo a breve per confermare tempi di realizzazione e spese di spedizione.</p>
+        </td></tr>
+        <tr><td style="padding:0 36px;">
+          <p style="margin:0 0 8px;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">//01 Il tuo ordine</p>
+          <div style="padding:14px 16px;background:#f4f2ee;font-size:14px;line-height:1.7;white-space:pre-line;">{{articoli}}</div>
+          <p style="margin:12px 0 0;font-size:14px;color:#6b6966;">Spedizione: da concordare</p>
+          <p style="margin:4px 0 24px;font-size:16px;"><strong>Totale prodotti: {{totale}}</strong></p>
+        </td></tr>
+        <tr><td style="padding:0 36px;">
+          <p style="margin:0 0 8px;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">//02 Spedizione a</p>
+          <p style="margin:0 0 4px;font-size:14px;line-height:1.6;">{{to_name}}<br>{{indirizzo}}<br>Tel. {{telefono}}</p>
+          <p style="margin:0 0 24px;font-size:13px;color:#6b6966;">Note: {{note}}</p>
+        </td></tr>
+        <tr><td style="padding:0 36px 28px;">
+          <p style="margin:0 0 8px;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">//03 Pagamento anticipato · {{metodo_pagamento}}</p>
+          <p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:#3a3836;">Dopo la nostra conferma con le spese di spedizione, paga il totale indicando nella causale il numero d’ordine <strong style="color:#141414;">{{numero_ordine}}</strong>:</p>
+          <div style="padding:12px 16px;border-left:2px solid #e3061b;background:#f4f2ee;font-size:14px;">{{istruzioni_pagamento}}</div>
+        </td></tr>
+        <tr><td style="padding:22px 36px;background:#0a0a0a;color:#bdbab5;font-size:12px;line-height:1.7;">
+          Per qualsiasi domanda rispondi a questa email o scrivici in Direct su Instagram <a href="https://www.instagram.com/intrecci.__/" style="color:#ffffff;">@intrecci.__</a><br>
+          <a href="https://intrecci.github.io" style="color:#ffffff;">intrecci.github.io</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</div>

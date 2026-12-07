@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// Regole di sicurezza del negozio Intrecci.
+// Incollale in Firebase → Firestore Database → Regole → Pubblica.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function verificato() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    // l'admin è l'account del negozio (deve coincidere con adminEmail in assets/js/config.js)
+    function admin() {
+      return verificato() && request.auth.token.email == 'intrecci.vf@gmail.com';
+    }
+    function prodottoValido(p) {
+      return p.nome is string && p.nome.size() > 0 && p.nome.size() <= 80
+        && p.prezzo is number && p.prezzo > 0
+        && p.scorta is int && p.scorta >= 0
+        && p.attivo is bool
+        && p.foto is string && p.foto.size() < 900000;
+    }
+
+    // ---------- Catalogo e magazzino ----------
+    match /prodotti/{prodotto} {
+      allow read: if true;
+      allow create, update: if admin() && prodottoValido(request.resource.data);
+      allow delete: if admin();
+
+      // un cliente può solo scalare la quantità, insieme alla creazione di un suo ordine nuovo
+      allow update: if verificato()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['scorta', 'ultimoOrdine'])
+        && request.resource.data.scorta is int
+        && request.resource.data.scorta >= 0
+        && request.resource.data.scorta < resource.data.scorta
+        && !exists(/databases/$(database)/documents/ordini/$(request.resource.data.ultimoOrdine))
+        && getAfter(/databases/$(database)/documents/ordini/$(request.resource.data.ultimoOrdine)).data.uid == request.auth.uid;
+    }
+
+    // ---------- Ordini ----------
+    match /ordini/{ordine} {
+      // crea un ordine solo chi ha un account con l'email confermata, a proprio nome
+      allow create: if verificato()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['numero', 'uid', 'cliente', 'articoli', 'totale', 'pagamento', 'spedizione', 'note', 'stato', 'creato'])
+        && request.resource.data.stato == 'ricevuto'
+        && request.resource.data.pagamento in ['paypal', 'bonifico']
+        && request.resource.data.articoli is list
+        && request.resource.data.articoli.size() > 0
+        && request.resource.data.articoli.size() <= 30
+        && request.resource.data.totale is number
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.creato == request.time;
+
+      // il cliente vede i propri ordini, l'admin tutti
+      allow read: if admin() || (request.auth != null && resource.data.uid == request.auth.uid);
+
+      // solo l'admin cambia lo stato o elimina
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stato'])
+        && request.resource.data.stato in ['ricevuto', 'in_lavorazione', 'pagato', 'spedito', 'annullato'];
+      allow delete: if admin();
+    }
+
+    // tutto il resto è chiuso
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
