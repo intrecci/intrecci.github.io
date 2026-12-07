@@ -36,8 +36,14 @@ function viewLogin() {
     '<div class="actions"><a class="btn" href="account.html?next=checkout">Accedi</a><a class="linkbtn" href="account.html?next=checkout&amp;tab=registrati">Crea un account</a></div>');
 }
 function viewVerify() {
-  app.innerHTML = card('<p class="eyebrow">Un ultimo passo</p><h2>Conferma la tua email</h2><p>Apri il link che ti abbiamo inviato a <strong>' + escapeHtml(user.email) + '</strong>, poi torna qui.</p>' +
+  app.innerHTML = card('<p class="eyebrow">Un ultimo passo</p><h2>Conferma la tua email</h2><p>Apri il link che ti abbiamo inviato a <strong>' + escapeHtml(user.email) + '</strong>: appena confermi, questa pagina va avanti da sola.</p>' +
     '<div class="actions"><a class="btn" href="account.html?next=checkout">Vai al tuo account</a></div>');
+  // ricontrolla da solo finché l'email non risulta confermata
+  const t = setInterval(async () => {
+    if (view !== 'verify') { clearInterval(t); return; }
+    if (document.hidden) return;
+    try { const u = await backend.refresh(); if (u && u.verificato) { clearInterval(t); user = u; render(); } } catch (e) {}
+  }, 4000);
 }
 
 function f(name, label, cls, type, auto, value) {

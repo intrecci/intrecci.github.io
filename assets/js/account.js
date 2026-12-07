@@ -77,7 +77,7 @@ function viewReset() {
 function viewVerify(u) {
   app.innerHTML = '<div class="card"><p class="eyebrow">Un ultimo passo</p><h2>Conferma la tua email</h2>' + msg(notice) +
     '<p>Ti abbiamo inviato un’email a <strong>' + escapeHtml(u.email) + '</strong>. Apri il link che trovi dentro per attivare l’account, poi torna qui.</p>' +
-    '<p style="color:var(--gray);font-size:14px">Non la trovi? Controlla anche la cartella Spam o Promozioni.</p>' +
+    '<p style="color:var(--gray);font-size:14px">Non la trovi? Controlla anche la cartella Spam o Promozioni. Appena confermi, questa pagina va avanti da sola.</p>' +
     '<div class="actions">' +
       '<button class="btn" type="button" data-act="check">Ho confermato</button>' +
       '<button class="linkbtn" type="button" data-act="resend">Invia di nuovo l’email</button>' +
@@ -178,9 +178,25 @@ app.addEventListener('click', async e => {
   } catch (err) { notice = { text: messaggioErrore(err) }; render(await backend.refresh()); }
 });
 
+// La conferma avviene cliccando il link nell'email, spesso in un'altra scheda o sul telefono:
+// finché la pagina chiede la conferma, ricontrolliamo da soli ogni pochi secondi e al ritorno sulla scheda.
+let attesa = null;
+async function controllaConferma() {
+  if (document.hidden) return;
+  try {
+    const u = await backend.refresh();
+    if (u && u.verificato) { fermaAttesa(); notice = { ok: true, text: 'Email confermata!' }; render(u); }
+  } catch (e) {}
+}
+function avviaAttesa() { if (!attesa) attesa = setInterval(controllaConferma, 4000); }
+function fermaAttesa() { clearInterval(attesa); attesa = null; }
+window.addEventListener('focus', () => { if (attesa) controllaConferma(); });
+document.addEventListener('visibilitychange', () => { if (attesa && !document.hidden) controllaConferma(); });
+
 function render(u) {
-  if (!u) return viewAuth();
-  if (!u.verificato) return viewVerify(u);
+  if (!u) { fermaAttesa(); return viewAuth(); }
+  if (!u.verificato) { avviaAttesa(); return viewVerify(u); }
+  fermaAttesa();
   return viewProfile(u);
 }
 
