@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Il mio account | Intrecci</title>
+  <meta name="description" content="Accedi o crea il tuo account Intrecci per ordinare le borse fatte a mano e seguire i tuoi ordini.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/negozio.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Intrecci – home">
+        <img src="assets/img/logo-intrecci-nero.png" alt="Intrecci – Veronica Fantini" width="541" height="193">
+      </a>
+      <nav class="site-nav" id="menu" aria-label="Menu principale">
+        <ul>
+          <li><a href="index.html#collezione">Collezione</a></li>
+          <li><a href="index.html#personalizza">Personalizza</a></li>
+          <li><a href="index.html#come-nasce">Come nasce</a></li>
+          <li><a href="negozio.html">Negozio</a></li>
+          <li><a href="index.html#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="account.html" data-account-link aria-current="page" aria-label="Accedi o registrati"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></a>
+        <a class="icon-btn" href="negozio.html#carrello" aria-label="Carrello"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" class="page-main">
+    <header class="page-head container">
+      <p class="eyebrow">Account</p>
+      <h1 class="section-title">Il mio account</h1>
+    </header>
+    <div class="container" id="account-app" aria-live="polite">
+      <p class="section-lead" style="text-align:center">Caricamento…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/logo-intrecci-bianco.png" alt="Intrecci – Veronica Fantini" width="541" height="193" loading="lazy">
+        <p>Borse fatte a mano · Minimal-Pop</p>
+      </div>
+      <nav class="footer-nav" aria-label="Note legali">
+        <a href="index.html#privacy">Privacy</a>
+        <a href="index.html#cookie">Cookie</a>
+        <a href="index.html#termini">Termini</a>
+        <button type="button" class="linklike" data-cookie-open>Preferenze cookie</button>
+      </nav>
+      <p class="copy">© 2026 Intrecci di Veronica Fantini. Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Informativa cookie" hidden>
+    <p><strong>Cookie &amp; privacy.</strong> Usiamo solo strumenti tecnici necessari: carrello e accesso all’account. Nelle pagine di accesso e checkout Google reCAPTCHA protegge i moduli dai bot.</p>
+    <div class="cookie-row">
+      <p class="cookie-links"><a href="index.html#privacy">Privacy</a><a href="index.html#cookie">Cookie</a><a href="index.html#termini">Termini</a></p>
+      <button type="button" class="btn btn-sm" data-cookie-ok>Ho capito</button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/account.js"></script>
+</body>
+</html>

@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/negozio.css">
 
   <!-- Dati strutturati (Google) -->
   <script type="application/ld+json">
@@ -86,6 +87,8 @@
     <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   </svg>
 
   <header class="site-header" id="top">
@@ -93,17 +96,22 @@
       <a class="brand" href="#top" aria-label="Intrecci – torna all'inizio">
         <img src="assets/img/logo-intrecci-nero.png" alt="Intrecci – Veronica Fantini" width="541" height="193">
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
-        <span></span><span></span>
-      </button>
       <nav class="site-nav" id="menu" aria-label="Menu principale">
         <ul>
           <li><a href="#collezione">Collezione</a></li>
           <li><a href="#personalizza">Personalizza</a></li>
           <li><a href="#come-nasce">Come nasce</a></li>
+          <li><a href="negozio.html">Negozio</a></li>
           <li><a href="#contatti">Contatti</a></li>
         </ul>
       </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="account.html" aria-label="Il mio account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></a>
+        <a class="icon-btn" href="negozio.html#carrello" aria-label="Carrello"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -194,6 +202,7 @@
             <h3 class="product-title">Leather clutch Midnight Blue</h3>
           </li>
         </ul>
+        <p class="shop-cta reveal"><a class="btn" href="negozio.html">Acquista online <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -348,24 +357,33 @@
       <p>Veronica Fantini – Intrecci. Contatto: <a href="mailto:intrecci.vf@gmail.com">intrecci.vf@gmail.com</a>.</p>
       <h3>Quali dati trattiamo</h3>
       <ul>
+        <li><strong>Dati dell’account</strong>: nome, email e password (conservata in forma cifrata dal fornitore, non leggibile da noi).</li>
+        <li><strong>Dati degli ordini</strong>: indirizzo di spedizione, email, telefono, prodotti scelti, metodo di pagamento e note.</li>
         <li><strong>Dati che ci invii tu</strong> via email, Instagram Direct o TikTok: nome, contatti, dettagli della richiesta, dell’ordine e della personalizzazione.</li>
         <li><strong>Dati tecnici di navigazione</strong> (indirizzo IP, tipo di browser, data e ora) registrati automaticamente dal fornitore di hosting per motivi di sicurezza.</li>
       </ul>
       <h3>Perché li trattiamo</h3>
       <ul>
-        <li>Rispondere alle tue richieste e gestire ordini e personalizzazioni (art. 6.1.b GDPR).</li>
+        <li>Gestire il tuo account, i tuoi ordini e le personalizzazioni, e inviarti le email di conferma (art. 6.1.b GDPR).</li>
+        <li>Rispondere alle tue richieste (art. 6.1.b GDPR).</li>
         <li>Adempiere a obblighi di legge, ad esempio fiscali (art. 6.1.c GDPR).</li>
         <li>Garantire la sicurezza del sito (legittimo interesse, art. 6.1.f GDPR).</li>
       </ul>
       <h3>Per quanto tempo</h3>
-      <p>Per il tempo necessario a gestire la richiesta o l’ordine; i dati legati a obblighi fiscali per il periodo previsto dalla legge.</p>
+      <p>Per il tempo necessario a gestire la richiesta o l’ordine; l’account finché non chiedi di cancellarlo; i dati legati a obblighi fiscali per il periodo previsto dalla legge.</p>
       <h3>Servizi esterni</h3>
-      <p>I caratteri tipografici sono forniti da Google Fonts: per caricarli il browser comunica a Google il tuo indirizzo IP. I link a Instagram e TikTok portano a piattaforme esterne, soggette alle rispettive informative. Nessun contenuto dei social è incorporato nella pagina.</p>
+      <ul>
+        <li><strong>Google Firebase</strong> (Google Ireland Ltd.): gestione degli account, invio dell’email di conferma dell’account e archivio degli ordini.</li>
+        <li><strong>EmailJS</strong>: invio dell’email di conferma dell’ordine.</li>
+        <li><strong>Google reCAPTCHA</strong>: nelle pagine di registrazione e checkout verifica che il modulo sia compilato da una persona e non da un programma automatico; per farlo Google raccoglie dati tecnici come indirizzo IP e informazioni sul browser.</li>
+        <li><strong>Google Fonts</strong>: per caricare i caratteri tipografici il browser comunica a Google il tuo indirizzo IP.</li>
+      </ul>
+      <p>I link a Instagram e TikTok portano a piattaforme esterne, soggette alle rispettive informative. Nessun contenuto dei social è incorporato nella pagina.</p>
       <h3>Comunicazione dei dati</h3>
-      <p>I dati non vengono venduti né ceduti a terzi. Possono accedervi solo i fornitori tecnici necessari (hosting, posta elettronica), nominati responsabili del trattamento.</p>
+      <p>I dati non vengono venduti né ceduti a terzi. Possono accedervi solo i fornitori tecnici necessari (hosting, account e database, posta elettronica, corriere per la spedizione), nominati responsabili del trattamento. Alcuni fornitori possono trattare dati fuori dall’UE con le garanzie previste dal GDPR.</p>
       <h3>I tuoi diritti</h3>
       <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità dei dati e opporti al trattamento (artt. 15–22 GDPR) scrivendo a <a href="mailto:intrecci.vf@gmail.com">intrecci.vf@gmail.com</a>. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
-      <p class="legal-date">Ultimo aggiornamento: 25 ottobre 2026</p>
+      <p class="legal-date">Ultimo aggiornamento: 7 dicembre 2026</p>
     </div>
   </dialog>
 
@@ -376,12 +394,18 @@
       <h2 id="t-cookie">Cookie Policy</h2>
       <p>Il sito di Intrecci <strong>non usa cookie di profilazione</strong> né strumenti di statistica o pubblicità di terze parti.</p>
       <h3>Strumenti tecnici</h3>
-      <p>Usiamo solo la memoria locale del browser (localStorage) per ricordare che hai chiuso questo banner (voce <code>intrecci-cookie</code>). È uno strumento tecnico: non serve consenso e non viene condiviso con nessuno.</p>
+      <p>Usiamo la memoria locale del browser per:</p>
+      <ul>
+        <li>ricordare che hai chiuso questo banner (voce <code>intrecci-cookie</code>);</li>
+        <li>conservare il contenuto del carrello (voce <code>intrecci-carrello</code>);</li>
+        <li>mantenere l’accesso al tuo account (memoria gestita da Google Firebase).</li>
+      </ul>
+      <p>Sono strumenti tecnici necessari al funzionamento del sito: non serve consenso.</p>
       <h3>Servizi esterni</h3>
-      <p>Google Fonts fornisce i caratteri tipografici senza installare cookie. Instagram e TikTok vengono aperti solo se clicchi i relativi link e applicano le proprie policy.</p>
+      <p>Nelle pagine di registrazione e checkout Google reCAPTCHA può impostare cookie tecnici per riconoscere i programmi automatici e proteggere i moduli. Google Fonts fornisce i caratteri tipografici senza installare cookie. Instagram e TikTok vengono aperti solo se clicchi i relativi link e applicano le proprie policy.</p>
       <h3>Come gestirli</h3>
       <p>Puoi cancellare in qualsiasi momento i dati salvati dalle impostazioni del tuo browser, oppure riaprire il banner da “Preferenze cookie” in fondo alla pagina.</p>
-      <p class="legal-date">Ultimo aggiornamento: 25 ottobre 2026</p>
+      <p class="legal-date">Ultimo aggiornamento: 7 dicembre 2026</p>
     </div>
   </dialog>
 
@@ -391,11 +415,17 @@
       <p class="eyebrow">Condizioni</p>
       <h2 id="t-termini">Termini e condizioni</h2>
       <h3>Il sito</h3>
-      <p>Questo sito è una vetrina: presenta le creazioni di Intrecci ma non consente l’acquisto online. Ordini e richieste avvengono tramite Instagram Direct, TikTok o email.</p>
+      <p>Sul sito puoi ordinare le creazioni di Intrecci dalla pagina Negozio, dopo aver creato un account e confermato la tua email. Puoi anche ordinare tramite Instagram Direct, TikTok o email.</p>
       <h3>Prodotti fatti a mano</h3>
       <p>Ogni borsa è realizzata a mano: piccole differenze di colore, fantasia e misure rispetto alle foto sono naturali e rendono ogni pezzo unico.</p>
-      <h3>Ordini e personalizzazioni</h3>
-      <p>Ogni pezzo viene realizzato dopo la conferma dell’ordine. Prezzo, tempi di realizzazione, spedizione e modalità di pagamento vengono concordati prima della conferma e possono variare da modello a modello.</p>
+      <h3>Come funziona un ordine</h3>
+      <ul>
+        <li>Invii l’ordine dal checkout e ricevi un’email di riepilogo.</li>
+        <li>Ti scriviamo per confermare tempi di realizzazione e spese di spedizione: il contratto si conclude con questa conferma.</li>
+        <li>Paghi in anticipo il totale con bonifico bancario o PayPal, indicando il numero d’ordine.</li>
+        <li>Ogni pezzo viene realizzato dopo il pagamento e poi spedito.</li>
+      </ul>
+      <p>I prezzi sono indicati in euro. Le spese di spedizione non sono comprese e vengono comunicate prima del pagamento.</p>
       <h3>Diritto di recesso</h3>
       <p>Per i prodotti non personalizzati il consumatore può recedere entro 14 giorni dalla consegna (artt. 52 e seguenti del Codice del Consumo). Il recesso è escluso per i prodotti personalizzati o realizzati su misura (art. 59, lett. c, Codice del Consumo).</p>
       <h3>Garanzia</h3>
@@ -404,10 +434,19 @@
       <p>Logo, foto, video e testi appartengono a Intrecci – Veronica Fantini. Non possono essere usati senza autorizzazione scritta.</p>
       <h3>Legge applicabile</h3>
       <p>Questi termini sono regolati dalla legge italiana. Per i consumatori è competente il foro del luogo di residenza.</p>
-      <p class="legal-date">Ultimo aggiornamento: 25 ottobre 2026</p>
+      <p class="legal-date">Ultimo aggiornamento: 7 dicembre 2026</p>
     </div>
   </dialog>
 
   <script src="assets/js/main.js" defer></script>
+  <script>
+    // contatore del carrello nell'intestazione (il negozio vero e proprio è in negozio.html)
+    (function () {
+      var n = 0;
+      try { var c = JSON.parse(localStorage.getItem('intrecci-carrello') || '{}'); for (var k in c) n += c[k]; } catch (e) {}
+      var b = document.querySelector('[data-cart-count]');
+      if (b && n) { b.textContent = n; b.hidden = false; }
+    })();
+  </script>
 </body>
 </html>

@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /anteprima.html
+Disallow: /account.html
+Disallow: /checkout.html
+Disallow: /admin.html
 
 Sitemap: https://intrecci.github.io/sitemap.xml
